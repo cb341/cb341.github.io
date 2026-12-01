@@ -8,7 +8,7 @@ permalink: /sitemap/
 
 ## Pages
 {%- for page in site.pages %}
-  {%- if page.title and page.url != "/sitemap/" %}
+  {%- if page.title and page.url != "/sitemap/" and page.sitemap != false %}
 - [{{ page.title }}]({{ page.url }})
   {%- endif %}
 {%- endfor %}
