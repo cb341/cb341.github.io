@@ -1,24 +1,11 @@
 ---
-title: "Blog"
-description: "Full-stack software developer specializing in Ruby on Rails, web applications, and modern development practices. Portfolio, blog, and projects."
+title: "Writing"
+description: "Blog posts and mathematical writeups."
 permalink: /blog/
+canonical_path: /writing/
+sitemap: false
 ---
 
-<h1>Blog</h1>
+<h1>Writing</h1>
 
-{%- if site.posts.size > 0 -%}
-  <div>
-    {%- for post in site.posts %}
-    <article>
-    <p>
-      <small><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: site.date_format }}</time></small>
-      &nbsp;
-      <a href="{{ post.url }}"><b>{{ post.title }}</b></a>
-      {%- if post.description %}<br>{{ post.description }}{%- endif %}
-    </p>
-    </article>
-    {%- endfor %}
-  </div>
-{%- else %}
-  <p>No blog posts available yet.</p>
-{%- endif %}
+{% include writing_list.html descriptions=true %}

@@ -21,7 +21,7 @@
 
     <meta name="description" content="{{ page_description | escape }}">
     <meta name="author" content="Dani Bengl">
-    <link rel="canonical" href="{{ current_url | escape }}">
+    <link rel="canonical" href="{{ site_url }}{{ page.canonical_path | default: page.url | escape }}">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="alternate" type="application/rss+xml" title="cb341.dev RSS Feed" href="/rss.xml">
     {%- if page.preload_image %}
@@ -98,8 +98,30 @@
         padding: 36px 40px;
       }
 
+      .site-nav {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: .35em .8em;
+      }
+      .writing-list { padding: 0; list-style: none; }
+      .writing-list li {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        align-items: baseline;
+        gap: .2em .65em;
+        margin: .65em 0;
+      }
+      .writing-date { font-size: .85em; white-space: nowrap; }
+      .writing-detail { display: block; margin-top: .15em; }
+
       @media (max-width: 600px) {
         .wrapper { margin: 0; padding: 18px 16px; border-left: 0; border-right: 0; }
+        .site-nav { gap: .35em .65em; }
+        .home-page p, .home-page li { line-height: 1.45; }
+        .home-page > ul:not(.writing-list) { padding-left: 1.3em; }
+        .home-page > ul:not(.writing-list) > li + li { margin-top: .35em; }
+        .writing-list li { gap: .2em .5em; margin: .85em 0; }
       }
 
       p img,
@@ -363,18 +385,18 @@
   <body>
     <div class="wrapper">
       <header role="banner">
-        <nav>
+        <nav class="site-nav" aria-label="Main navigation">
           <b><a href="/">CB341.DEV</a></b>
-          &nbsp; <a href="/about/">About</a>
-          &nbsp; <a href="/blog/">Blog</a>
-          &nbsp; <a href="/projects/">Projects</a>
-          &nbsp; <a href="/gallery/">Gallery</a>
-          &nbsp; <a href="/threads/">Threads</a>
+          <a href="/about/">About</a>
+          <a href="/writing/">Writing</a>
+          <a href="/threads/">Threads</a>
+          <a href="/projects/">Projects</a>
+          <a href="/gallery/">Gallery</a>
         </nav>
         <hr>
       </header>
 
-      <main id="main-content" role="main">
+      <main id="main-content" role="main"{% if page.url == "/" %} class="home-page"{% endif %}>
         {% if page.toc %}{{ content | table_of_contents }}{% endif %}
         {{ content }}
         <nav role="navigation" aria-label="Post navigation">

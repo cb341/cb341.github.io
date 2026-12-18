@@ -3,6 +3,10 @@ description: "Full-stack software developer specializing in Ruby on Rails, web a
 url: "https://cb341.dev"
 timezone: Europe/Zurich
 
+writeups:
+  manifest_url: "https://cb341.dev/math-writeups/index.json"
+  source_tree_url: "https://github.com/cb341/math-writeups/tree/master/"
+
 permalink: /blog/:slug/
 
 collections:

@@ -1,0 +1,18 @@
+{%- assign entries = site.posts | concat: site.data.writeups | sort: "date" | reverse -%}
+{%- assign entry_limit = include.limit | default: entries.size -%}
+<ul class="writing-list" role="list">
+  {%- for entry in entries limit: entry_limit %}
+    <li>
+      <time class="writing-date" datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: site.date_format }}</time>
+      <div class="writing-title">
+        <a href="{{ entry.url | escape }}">{{ entry.title | escape }}</a>{% if entry.source_url %} <small>(PDF)</small>{% endif %}{% if entry.draft %} <small>[draft]</small>{% endif %}
+        {% if include.descriptions and entry.description %}
+        <small class="writing-detail">{{ entry.description | escape }}</small>
+        {% endif %}
+        {% if entry.original_date %}
+        <small class="writing-detail">Originally published {% if entry.original_url %}<a href="{{ entry.original_url | escape }}">{% endif %}<time datetime="{{ entry.original_date | escape }}">{{ entry.original_date | date: site.date_format }}</time>{% if entry.original_url %}</a>{% endif %}</small>
+        {% endif %}
+      </div>
+    </li>
+  {%- endfor %}
+</ul>

@@ -8,7 +8,7 @@ permalink: /
 
 Writing, projects, studying, visual scraps, and notes.
 
-- [Blog](/blog/) is for longer writing.
+- [Writing](/writing/) is for blog posts and mathematical writeups.
 - [Threads](/threads/) is for loose thoughts and fragments.
 - [Projects](/projects/) is for things I built.
 - [Gallery](/gallery/) is for visual leftovers.
@@ -24,9 +24,7 @@ Also reading *99 Variations on a Proof*.
 
 ## Recent Writing
 
-{%- for post in site.posts limit: 5 %}
-- {{ post.date | date: site.date_format }}: [{{ post.title }}]({{ post.url }})
-{%- endfor %}
+{% include writing_list.html limit=5 %}
 
 ## Links
 
