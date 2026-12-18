@@ -13,9 +13,11 @@ permalink: /sitemap/
   {%- endif %}
 {%- endfor %}
 
-## Blog
-{%- for post in site.posts limit: 10 %}
-- [{{ post.title }}]({{ post.url }})
+## Writing
+{%- assign recent_posts = site.posts | slice: 0, 10 %}
+{%- assign writing = recent_posts | concat: site.data.writeups | sort: "date" | reverse %}
+{%- for entry in writing %}
+- <a href="{{ entry.url | escape }}">{{ entry.title | escape }}</a>{% if entry.source_url %} (PDF){% endif %}{% if entry.draft %} [draft]{% endif %}
 {%- endfor %}
 
 ## Projects

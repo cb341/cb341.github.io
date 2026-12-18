@@ -45,6 +45,22 @@ permalink: /rss.xml
       <category>threads</category>
     </item>
     {%- endfor %}
+    {%- for writeup in site.data.writeups %}
+    {%- capture description -%}
+    <p><a href="{{ writeup.url | escape }}">PDF</a> | <a href="{{ writeup.source_url | escape }}">Source files</a></p>
+    {% if writeup.original_date %}
+    <p>Originally published {% if writeup.original_url %}<a href="{{ writeup.original_url | escape }}">{% endif %}{{ writeup.original_date | date: site.date_format }}{% if writeup.original_url %}</a>{% endif %}.</p>
+    {% endif %}
+    {%- endcapture %}
+    <item>
+      <title>{{ writeup.title | xml_escape }}{% if writeup.draft %} [draft]{% endif %}</title>
+      <link>{{ writeup.url | xml_escape }}</link>
+      <guid>{{ writeup.url | xml_escape }}</guid>
+      <description>{{ description | xml_escape }}</description>
+      <pubDate>{{ writeup.date | date_to_rfc822 }}</pubDate>
+      <category>writeups</category>
+    </item>
+    {%- endfor %}
     {%- for project in site.projects %}
     {%- assign feedback_target = site.url | append: project.url %}
     {%- capture feedback_link %}<hr><p><a href="{{ feedback_form }}{{ feedback_target | url_encode }}" target="_blank" rel="noopener noreferrer">Challenge this project (anonymous)</a></p>{% endcapture %}
