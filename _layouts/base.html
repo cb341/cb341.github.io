@@ -1,9 +1,9 @@
 {%- assign site_url = "https://cb341.dev" -%}
 {%- assign site_name = "cb341.dev" -%}
-{%- assign default_title = site.title | default: "Dani Bengl - Full-Stack Developer" -%}
-{%- assign default_description = site.description | default: "Full-stack software developer specializing in Ruby on Rails, web applications, and modern development practices. Portfolio, blog, and projects." -%}
+{%- assign default_title = site.title | default: site_name -%}
+{%- assign default_description = site.description -%}
 {%- if page.url == "/" -%}
-  {%- assign page_title = "Dani Bengl (cb341) - Full-Stack Developer" -%}
+  {%- assign page_title = default_title -%}
 {%- elsif page.title and page.title != site_name -%}
   {%- assign page_title = page.title | append: " | " | append: site_name -%}
 {%- else -%}
@@ -61,11 +61,33 @@
         "alternateName": "cb341",
         "url": "{{ site_url }}/",
         "image": "{{ social_image }}",
-        "jobTitle": "Full-stack software developer",
+        "description": "Computer science student with interests in mathematics, logic, and philosophy",
+        "affiliation": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Zurich University of Applied Sciences (ZHAW)",
+            "url": "https://www.zhaw.ch/"
+          },
+          {
+            "@type": "Organization",
+            "name": "Renuo",
+            "url": "https://renuo.ch/"
+          }
+        ],
         "knowsAbout": [
+          "computer science",
+          "pure mathematics",
+          "mathematical logic",
+          "proof theory",
+          "formal systems",
+          "foundations of mathematics",
+          "algebra",
+          "formal proofs",
+          "Lean theorem prover",
+          "philosophy",
           "Ruby on Rails",
           "Rust",
-          "computer science",
+          "computer architecture",
           "computer graphics",
           "open source software",
           "web development"

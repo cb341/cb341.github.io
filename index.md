@@ -1,6 +1,6 @@
 ---
 title: "cb341.dev"
-description: "Writing, projects, studying, visual scraps, and notes."
+description: "Dani Bengl (cb341), computer science student. Writing on mathematics, logic, philosophy, and software, alongside projects and study notes."
 permalink: /
 ---
 
@@ -14,13 +14,15 @@ Writing, projects, studying, visual scraps, and notes.
 - [Gallery](/gallery/) is for visual leftovers.
 - [Quartz](https://quartz.cb341.dev/) is for studying and notes.
 
-## Currently
+## Current Interests
 
-Following Richard Behiel and [gwern.net](https://gwern.net/me).
-
-Learning chess by playing slowly enough to see why I lose. Building [chess-widget](/projects/chess-widget/) to capture the games, annotations, and mistakes in a small static replay widget.
-
-Also reading *99 Variations on a Proof*.
+- Proof theory
+- Mathematical logic
+- Formal systems
+- Foundations of mathematics
+- Algebra
+- Computer architecture
+- (A little bit of) metaphysics
 
 ## Recent Writing
 
@@ -28,7 +30,7 @@ Also reading *99 Variations on a Proof*.
 
 ## Links
 
-[Mastodon](https://mastodon.social/deck/@cb341) / [Codewars](https://www.codewars.com/users/cb341) / [LinkedIn](https://www.linkedin.com/in/daniel-bengl) / [Chess.com](https://www.chess.com/member/cuddlybunion341) / [LessWrong](https://www.lesswrong.com/users/cb341)
+[Mastodon](https://mastodon.social/deck/@cb341) / [Codewars](https://www.codewars.com/users/cb341) / [LinkedIn](https://www.linkedin.com/in/daniel-bengl) / [LessWrong](https://www.lesswrong.com/users/cb341)
 
 [Buy me a blahaj](https://buymeacoffee.com/cb341)
 
