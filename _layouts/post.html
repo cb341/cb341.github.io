@@ -22,5 +22,5 @@ layout: base
 </header>
 
 <div class="article-body" data-glossary-source="{{ page.path | escape }}">
-  {{ content }}
+  {{ content | replace_first: '<div class="footnotes"', '<hr><div class="footnotes"' }}
 </div>

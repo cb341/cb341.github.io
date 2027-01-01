@@ -1,0 +1,93 @@
+% Build with pdflatex backprop.tex, then pdftocairo -svg backprop.pdf backprop.svg
+\documentclass{article}
+\usepackage{tikz,amssymb}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{30343B}
+\definecolor{firstinput}{HTML}{AA5D23}
+\definecolor{pathblue}{HTML}{0055C8}
+\definecolor{biascolor}{HTML}{777777}
+
+\begin{document}
+\setbox0=\hbox{%
+\begin{tikzpicture}[
+  text=ink, font=\normalsize,
+  unit/.style={circle, draw=ink, line width=.65pt, minimum size=7mm, inner sep=0pt},
+  constant/.style={unit, draw=biascolor, text=biascolor, minimum size=5mm, font=\small},
+  neuron/.style={unit, minimum size=11mm, outer sep=0pt},
+  edge/.style={-{Stealth[length=4pt]}, draw=ink, line width=.65pt, shorten >=1pt},
+  first/.style={edge, draw=firstinput, text=firstinput},
+  path edge/.style={edge, draw=pathblue, text=pathblue, line width=2.1pt,
+                    -{Stealth[length=7.5pt,width=6.5pt]}},
+  path node/.style={draw=pathblue, text=pathblue, fill=pathblue!7, line width=1.3pt},
+  path label/.style={font=\small\boldmath, inner sep=2.5pt, text=pathblue},
+  bias edge/.style={edge, draw=biascolor, text=biascolor, dashed},
+  heading/.style={font=\sffamily\small, align=center},
+  value/.style={font=\small, inner sep=2pt}
+]
+  \path[use as bounding box] (-1.05,-3.18) rectangle (11.6,4.65);
+  \node[heading] at (0,4.32) {Inputs};
+  \node[heading] at (4.45,4.32) {Hidden (sigmoid)};
+  \node[heading] at (8.15,4.32) {Output (linear)};
+
+  \node[constant] (b) at (0,3.48) {$1$};
+  \node[unit,draw=firstinput,text=firstinput] (x1) at (0,1.18) {$x_1$};
+  \node[unit] (x2) at (0,-1.18) {$x_2$};
+  \draw[first] (-.95,1.18) -- node[above] {$3$} (x1);
+  \draw[edge] (-.95,-1.18) -- node[above] {$-2$} (x2);
+
+  % Draw the weighted sum and activation in one small, divided circle.
+  \foreach \j/\y/\v/\tone in {1/2.15/0.802/ink,2/0/0.475/ink,3/-2.15/0.891/pathblue} {
+    \ifnum\j=3
+      \node[neuron,path node] (h\j) at (4.45,\y) {};
+    \else
+      \node[neuron] (h\j) at (4.45,\y) {};
+    \fi
+    \begin{scope}[shift={(h\j.center)}]
+      \draw[\tone,line width=.65pt] (0,-.55) -- (0,.55);
+      \node[font=\scriptsize,text=\tone] at (-.25,0) {$\Sigma$};
+      \node[font=\scriptsize,text=\tone] at (.25,0) {$\sigma$};
+    \end{scope}
+    \node[value,text=\tone,below=1pt] at (h\j.south) {$h_\j\approx\v$};
+  }
+
+  \node[neuron,path node] (out) at (8.15,0) {};
+  \begin{scope}[shift={(out.center)}]
+    \draw[pathblue,line width=.65pt] (0,-.55) -- (0,.55);
+    \node[font=\scriptsize,text=pathblue] at (-.25,0) {$\Sigma$};
+    \node[font=\scriptsize,text=pathblue] at (.25,0) {$\mathrm{id}$};
+  \end{scope}
+  \node[value,text=pathblue,below=1pt] at (out.south) {$\hat y\approx1.691$};
+  \node[constant] (bo) at (4.45,3.48) {$1$};
+  \draw[bias edge] (bo) -- (out);
+  \node[unit,path node] (cost) at (10.95,0) {$C$};
+
+  % A single constant input supplies the bias of each neuron in the next layer.
+  \draw[bias edge] (b) -- (h1);
+  \draw[bias edge] (b) -- (h2);
+  \draw[bias edge] (b) -- (h3);
+
+  % Only the path through w23 is blue.
+  \draw[first] (x1) -- (h1);
+  \draw[first] (x1) -- (h2);
+  \draw[first] (x1) -- (h3);
+  \draw[edge] (x2) -- (h1);
+  \draw[edge] (x2) -- (h2);
+  \draw[path edge] (x2) -- node[path label,below=9pt] {$w_{23}=0.7$} (h3);
+
+  \draw[edge] (h1) -- (out);
+  \draw[edge] (h2) -- (out);
+  \draw[path edge] (h3) -- node[path label,below right,xshift=-6pt,yshift=-3pt] {$w_{\mathrm{out}3}=1.1$} (out);
+  \draw[path edge] (out) -- node[above,path label] {$(\square-y)^2$} (cost);
+\end{tikzpicture}%
+}
+% The article supplies its own caption. Add one below the standalone diagram.
+\ifdefined\ArticleFigure\else
+  \setbox0=\vbox{\box0\vskip4pt\hbox{\sffamily\scriptsize\color{ink}%
+    Two inputs, three sigmoid neurons and a linear output. Diagram by Codex (OpenAI).}}
+\fi
+\pdfpagewidth=\wd0
+\pdfpageheight=\dimexpr\ht0+\dp0\relax
+\pdfhorigin=0pt
+\pdfvorigin=0pt
+\shipout\box0
+\end{document}
